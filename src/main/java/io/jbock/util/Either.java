@@ -277,13 +277,12 @@ public sealed interface Either<L, R> permits Left, Right {
      *
      * <p>If this is a Right, return an empty optional.
      *
-     * <p>Note, if you need the value,
-     * {@code getLeftOrElseThrow()} is more efficient.
-     *
      * @return an optional containing the non-empty left value,
      *         or otherwise, an empty optional
      */
-    Optional<L> getLeft();
+    default Optional<L> getLeft() {
+        return fold(Optional::ofNullable, r -> Optional.empty());
+    }
 
     /**
      * If this is a Right, return an optional containing the value,
@@ -291,12 +290,10 @@ public sealed interface Either<L, R> permits Left, Right {
      *
      * <p>If this is a Left, return an empty optional.
      *
-     * <p>Note, if you need the value,
-     * {@code getRightOrElseThrow()} and {@code ifRight()}
-     * are more efficient.
-     *
      * @return an optional containing the non-empty right value,
      *         or otherwise, an empty optional
      */
-    Optional<R> getRight();
+    default Optional<R> getRight() {
+        return fold(l -> Optional.empty(), Optional::ofNullable);
+    }
 }

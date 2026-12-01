@@ -27,11 +27,6 @@ public record Right<L, R>(R value) implements Either<L, R> {
     }
 
     @Override
-    public Optional<L> getLeft() {
-        return Optional.empty();
-    }
-
-    @Override
     public boolean isLeft() {
         return false;
     }
@@ -39,11 +34,6 @@ public record Right<L, R>(R value) implements Either<L, R> {
     @Override
     public boolean isRight() {
         return true;
-    }
-
-    @Override
-    public Optional<R> getRight() {
-        return Optional.ofNullable(value);
     }
 
     @Override
