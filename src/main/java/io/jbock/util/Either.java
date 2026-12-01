@@ -3,6 +3,7 @@ package io.jbock.util;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * This class serves as a container for a value of unknown type.
@@ -211,6 +212,26 @@ public sealed interface Either<L, R> permits Left, Right {
      * @throws UnsupportedOperationException if this is a Right
      */
     L getLeftOrElseThrow();
+
+    /**
+     * If this is a Right, return the value.
+     *
+     * <p>If this is a Left, return {@code other}.
+     *
+     * @param other alternative value
+     * @return the value or {@code other}
+     */
+    R getRightOrElse(R other);
+
+    /**
+     * If this is a Right, return the value.
+     *
+     * <p>If this is a Left, return the result of applying the {@code supplier}.
+     *
+     * @param supplier supplier of an alternative value
+     * @return the value or the result of applying {@code supplier}
+     */
+    R getRightOrElseGet(Supplier<? extends R> supplier);
 
     /**
      * If this is a Right, return the value.

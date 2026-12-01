@@ -3,6 +3,7 @@ package io.jbock.util;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * Container for a Left-Value.
@@ -102,6 +103,16 @@ public record Left<L, R>(L value) implements Either<L, R> {
     @Override
     public L getLeftOrElseThrow() {
         return value;
+    }
+
+    @Override
+    public R getRightOrElse(R other) {
+        return other;
+    }
+
+    @Override
+    public R getRightOrElseGet(Supplier<? extends R> supplier) {
+        return supplier.get();
     }
 
     @Override
