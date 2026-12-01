@@ -277,9 +277,13 @@ public sealed interface Either<L, R> permits Left, Right {
      *
      * <p>If this is a Right, return an empty optional.
      *
+     * @deprecated this is often inefficient; if you really need it,
+     * you can emulate it with a fold
+     *
      * @return an optional containing the non-empty left value,
      *         or otherwise, an empty optional
      */
+    @Deprecated
     default Optional<L> getLeft() {
         return fold(Optional::ofNullable, r -> Optional.empty());
     }
@@ -290,9 +294,13 @@ public sealed interface Either<L, R> permits Left, Right {
      *
      * <p>If this is a Left, return an empty optional.
      *
+     * @deprecated this is often inefficient; if you really need it,
+     * you can emulate it with a fold
+     *
      * @return an optional containing the non-empty right value,
      *         or otherwise, an empty optional
      */
+    @Deprecated
     default Optional<R> getRight() {
         return fold(l -> Optional.empty(), Optional::ofNullable);
     }
