@@ -221,7 +221,19 @@ public sealed interface Either<L, R> permits Left, Right {
      * @param other alternative value
      * @return the value or {@code other}
      */
-    R getRightOrElse(R other);
+    R orElse(R other);
+
+    /**
+     * If this is a Right, return the value.
+     *
+     * <p>If this is a Left, return {@code other}.
+     *
+     * @param other alternative value
+     * @return the value or {@code other}
+     */
+    default R getRightOrElse(R other) {
+        return orElse(other);
+    }
 
     /**
      * If this is a Right, return the value.
@@ -231,7 +243,29 @@ public sealed interface Either<L, R> permits Left, Right {
      * @param supplier supplier of an alternative value
      * @return the value or the result of applying {@code supplier}
      */
-    R getRightOrElseGet(Supplier<? extends R> supplier);
+    default R getRightOrElseGet(Supplier<? extends R> supplier) {
+        return orElseGet(supplier);
+    }
+
+    /**
+     * If this is a Right, return the value.
+     *
+     * <p>If this is a Left, return the result of applying the {@code supplier}.
+     *
+     * @param supplier supplier of an alternative value
+     * @return the value or the result of applying {@code supplier}
+     */
+    R orElseGet(Supplier<? extends R> supplier);
+
+    /**
+     * If this is a Right, return the value.
+     *
+     * <p>If this is a Left, return the result of applying the {@code function}.
+     *
+     * @param function supplier of an alternative value
+     * @return the value or the result of applying {@code supplier}
+     */
+    R orElseApply(Function<? super L, ? extends R> function);
 
     /**
      * If this is a Right, return the value.

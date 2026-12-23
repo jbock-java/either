@@ -96,13 +96,18 @@ public record Left<L, R>(L value) implements Either<L, R> {
     }
 
     @Override
-    public R getRightOrElse(R other) {
+    public R orElse(R other) {
         return other;
     }
 
     @Override
-    public R getRightOrElseGet(Supplier<? extends R> supplier) {
+    public R orElseGet(Supplier<? extends R> supplier) {
         return supplier.get();
+    }
+
+    @Override
+    public R orElseApply(Function<? super L, ? extends R> supplier) {
+        return supplier.apply(value);
     }
 
     @Override

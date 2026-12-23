@@ -108,6 +108,20 @@ class EitherTest {
     }
 
     @Test
+    void testOrElse() {
+        assertEquals("a", Either.right("a").orElse("b"));
+        assertEquals("a", Either.right("a").orElseGet(() -> "b"));
+        assertEquals("a", Either.right("a").orElseApply(left -> "b"));
+        assertEquals("a", Either.right("a").getRightOrElseGet(() -> "b"));
+        assertEquals("a", Either.right("a").getRightOrElse("b"));
+        assertEquals("a", Either.left("b").orElse("a"));
+        assertEquals("a", Either.left("b").orElseGet(() -> "a"));
+        assertEquals("a", Either.left("b").orElseApply(left -> "a"));
+        assertEquals("a", Either.left("b").getRightOrElse("a"));
+        assertEquals("a", Either.left("b").getRightOrElseGet(() -> "a"));
+    }
+
+    @Test
     void testFold() {
         Either<String, Integer> left = Either.left("1");
         assertEquals("1", left.fold(Objects::toString, Objects::toString));
